@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Procam Eg | كاميرات مراقبة وأنظمة أمن</title>
+  <meta name="description" content="Procam Eg - كاميرات مراقبة، DVR/NVR، هاردات تسجيل، وأنظمة أمن للمنازل والمحلات والشركات مع طلب مباشر عبر واتساب." />
+  <style>
+    :root{
+      --bg:#08111f;
+      --bg-soft:#0e1a30;
+      --card:#13233f;
+      --card-2:#182b4a;
+      --line:rgba(255,255,255,.08);
+      --text:#eef4ff;
+      --muted:#a9b7d2;
+      --accent:#48a8ff;
+      --accent-2:#25d366;
+      --gold:#ffbf5a;
+      --danger:#ff7b7b;
+      --shadow:0 18px 40px rgba(0,0,0,.24);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Tahoma,Arial,"Segoe UI",sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(72,168,255,.18), transparent 25%),
+        radial-gradient(circle at right center, rgba(37,211,102,.10), transparent 22%),
+        linear-gradient(180deg, var(--bg), #0a1426 45%, #09111f 100%);
+      line-height:1.7;
+    }
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+    .container{width:min(1180px,calc(100% - 28px));margin:auto}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      padding:14px 20px;border-radius:14px;font-weight:800;border:1px solid transparent;
+      transition:.25s ease;cursor:pointer
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:linear-gradient(135deg,var(--accent),#7cc6ff);color:#071120;box-shadow:var(--shadow)}
+    .btn-whatsapp{background:var(--accent-2);color:#072412;box-shadow:var(--shadow)}
+    .btn-outline{border-color:var(--line);background:rgba(255,255,255,.03)}
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid rgba(72,168,255,.22);background:rgba(72,168,255,.10);border-radius:999px;color:#d6ebff;font-weight:700;font-size:.92rem}
+
+    header{
+      position:sticky;top:0;z-index:20;
+      backdrop-filter:blur(12px);
+      background:rgba(7,12,22,.72);
+      border-bottom:1px solid var(--line)
+    }
+    nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:900}
+    .brand-mark{
+      width:42px;height:42px;border-radius:14px;display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--accent),#8fdbff);color:#06101e;box-shadow:var(--shadow)
+    }
+    .brand-text small{display:block;color:var(--muted);font-weight:700;font-size:.78rem;line-height:1.2}
+    .menu{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-weight:700}
+    .menu a:hover{color:#fff}
+
+    .hero{padding:72px 0 40px}
+    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center}
+    .glass,.card,.pack,.info,.contact-box{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .glass{padding:34px}
+    h1{font-size:clamp(2rem,4vw,4.25rem);line-height:1.08;margin:14px 0 14px}
+    .lead{color:var(--muted);font-size:1.04rem;max-width:60ch}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+    .stat{padding:16px;border-radius:18px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+    .stat strong{display:block;font-size:1.2rem}
+    .stat span{color:var(--muted);font-size:.94rem}
+
+    .hero-visual{padding:20px}
+    .showcase{
+      min-height:460px;border-radius:20px;padding:20px;
+      background:
+        radial-gradient(circle at top right, rgba(72,168,255,.18), transparent 18%),
+        linear-gradient(180deg,#0c172c,#101d36);
+      border:1px dashed rgba(255,255,255,.09);
+      display:grid;grid-template-columns:repeat(2,1fr);gap:16px;align-items:stretch
+    }
+    .mini-card{border-radius:20px;background:linear-gradient(180deg,var(--card),var(--card-2));border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;justify-content:space-between}
+    .cam{height:160px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(180deg,#0d1728,#15243f);border:1px solid var(--line)}
+    .cam svg{width:120px;height:120px}
+    .mini-card h3{margin:12px 0 6px;font-size:1rem}
+    .mini-card p{margin:0;color:var(--muted);font-size:.92rem}
+
+    section{padding:38px 0}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px}
+    .section-head h2{margin:0;font-size:1.75rem}
+    .section-head p{margin:7px 0 0;color:var(--muted)}
+
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+
+    .card{padding:18px}
+    .thumb{aspect-ratio:4/3;border-radius:18px;margin-bottom:14px;border:1px solid var(--line);background:linear-gradient(180deg,#0c172b,#12213a);display:grid;place-items:center;overflow:hidden}
+    .badge{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,191,90,.12);color:#ffdca7;border:1px solid rgba(255,191,90,.22);font-weight:700;font-size:.82rem}
+    .card h3{margin:10px 0 6px;font-size:1.04rem}
+    .card p{margin:0 0 12px;color:var(--muted);font-size:.94rem}
+    .features{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+    .features span{font-size:.78rem;padding:6px 9px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:#dce7fb}
+    .price-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}
+    .price{font-size:1.08rem;font-weight:900;color:#92e8b3}
+    .old{font-size:.87rem;color:#f0a2a2;text-decoration:line-through;display:block}
+
+    .pack{padding:22px;position:relative;overflow:hidden}
+    .pack.popular::after{content:"الأكثر طلبًا";position:absolute;top:16px;left:16px;background:linear-gradient(135deg,#ffd571,#ffad47);color:#111;padding:8px 12px;border-radius:999px;font-weight:900;font-size:.8rem}
+    .pack h3{margin:0 0 8px;font-size:1.2rem}
+    .pack .sub{color:var(--muted);margin-bottom:14px}
+    .pack ul{padding:0;margin:0 0 16px;list-style:none}
+    .pack li{padding:8px 0;border-bottom:1px dashed rgba(255,255,255,.08);color:#dce7fb}
+    .pack li:last-child{border-bottom:none}
+    .pack-price{font-size:1.5rem;font-weight:900;color:#9be6b7;margin-bottom:12px}
+
+    .info{padding:22px}
+    .info h3{margin-top:0}
+    .muted{color:var(--muted)}
+    .contact{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .contact-box{padding:24px}
+    .contact-list{display:grid;gap:12px;margin-top:18px}
+    .contact-item{padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+    .footer{padding:26px 0 46px;color:var(--muted)}
+    .footer-inner{padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+    .floating-wa{position:fixed;left:18px;bottom:18px;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:var(--accent-2);color:#082512;font-size:29px;font-weight:900;box-shadow:var(--shadow);z-index:30}
+
+    @media (max-width: 980px){
+      .hero-grid,.contact{grid-template-columns:1fr}
+      .grid-4{grid-template-columns:repeat(2,1fr)}
+      .grid-3{grid-template-columns:1fr}
+      .showcase{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width: 640px){
+      .menu{display:none}
+      .hero{padding-top:42px}
+      .stats,.grid-4,.showcase{grid-template-columns:1fr}
+      h1{font-size:2.2rem}
+      .section-head{flex-direction:column;align-items:start}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a class="brand" href="#home">
+          <span class="brand-mark">P</span>
+          <span class="brand-text">Procam Eg<small>Security & CCTV Solutions</small></span>
+        </a>
+        <div class="menu">
+          <a href="#products">المنتجات</a>
+          <a href="#packages">الباقات</a>
+          <a href="#brands">الماركات</a>
+          <a href="#why">لماذا نحن</a>
+          <a href="#contact">تواصل</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="glass">
+          <span class="pill">Procam Eg • كاميرات مراقبة وأنظمة أمن</span>
+          <h1>حلول مراقبة احترافية<br> للمنازل والمحلات والشركات</h1>
+          <p class="lead">
+            نوفر كاميرات مراقبة، أجهزة DVR/NVR، هاردات تسجيل، وباقات جاهزة تناسب البيوت والمحلات والشركات،
+            مع تواصل سريع عبر واتساب وأسعار واضحة وخدمة شحن لجميع المحافظات.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#products">تصفح المنتجات</a>
+            <a class="btn btn-whatsapp" href="https://wa.me/201034089907?text=السلام%20عليكم%20-%20أرغب%20في%20الاستفسار%20عن%20منتجات%20Procam%20Eg" target="_blank" rel="noopener">اطلب عبر واتساب</a>
+            <a class="btn btn-outline" href="#packages">شاهد الباقات</a>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong>24/7</strong><span>أنظمة مراقبة مستمرة</span></div>
+            <div class="stat"><strong>3 Brands</strong><span>Hikvision / Dahua / UNV</span></div>
+            <div class="stat"><strong>Fast Support</strong><span>رد سريع ومباشر</span></div>
+          </div>
+        </div>
+
+        <div class="glass hero-visual">
+          <div class="showcase">
+            <div class="mini-card">
+              <div class="cam">
+                <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="18" y="44" width="48" height="24" rx="10" fill="#d9efff"/>
+                  <rect x="60" y="40" width="26" height="32" rx="9" fill="#48a8ff"/>
+                  <circle cx="73" cy="56" r="7" fill="#08111f"/>
+                  <line x1="14" y1="56" x2="6" y2="56" stroke="#98dcff" stroke-width="8" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Outdoor Camera</h3>
+                <p>كاميرا خارجية مقاومة للعوامل الجوية</p>
+              </div>
+            </div>
+            <div class="mini-card">
+              <div class="cam">
+                <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="20" y="38" width="80" height="44" rx="14" fill="#15233c"/>
+                  <circle cx="60" cy="60" r="18" fill="#48a8ff"/>
+                  <circle cx="60" cy="60" r="7" fill="#08111f"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Dome Camera</h3>
+                <p>كاميرا داخلية/خارجية بدقة عالية</p>
+              </div>
+            </div>
+            <div class="mini-card">
+              <div class="cam">
+                <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="16" y="42" width="88" height="34" rx="10" fill="#14233a" stroke="rgba(255,255,255,.18)"/>
+                  <circle cx="34" cy="59" r="4" fill="#92e2ff"/>
+                  <circle cx="47" cy="59" r="4" fill="#92e2ff"/>
+                  <rect x="63" y="54" width="24" height="10" rx="4" fill="#48a8ff"/>
+                </svg>
+              </div>
+              <div>
+                <h3>DVR / NVR</h3>
+                <p>أجهزة تسجيل ومتابعة عبر الموبايل</p>
+              </div>
+            </div>
+            <div class="mini-card">
+              <div class="cam">
+                <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="22" y="32" width="76" height="56" rx="18" fill="#13233f"/>
+                  <circle cx="60" cy="60" r="20" fill="#7ed8ff"/>
+                  <circle cx="60" cy="60" r="8" fill="#08111f"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Full Packages</h3>
+                <p>باقات جاهزة للمحل والبيت والشركة</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="products">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>المنتجات | Products</h2>
+            <p>أسعار واضحة مع طلب مباشر عبر واتساب.</p>
+          </div>
+          <a class="btn btn-outline" href="https://wa.me/201034089907?text=أريد%20كتالوج%20المنتجات%20من%20Procam%20Eg" target="_blank" rel="noopener">اطلب الكتالوج</a>
+        </div>
+
+        <div class="grid-4">
+          <article class="card">
+            <div class="thumb">
+              <svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg">
+                <rect x="28" y="46" width="56" height="26" rx="10" fill="#d8efff"/>
+                <rect x="78" y="42" width="28" height="34" rx="9" fill="#48a8ff"/>
+                <circle cx="92" cy="59" r="8" fill="#08111f"/>
+                <line x1="24" y1="59" x2="14" y2="59" stroke="#9bdfff" stroke-width="9" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="badge">Hikvision</span>
+            <h3>Hikvision 2MP Camera</h3>
+            <p>كاميرا خارجية مناسبة للمحلات والمنازل برؤية ليلية وجودة ثابتة.</p>
+            <div class="features"><span>2MP</span><span>Night Vision</span><span>Outdoor</span></div>
+            <div class="price-row">
+              <div><span class="old">1,050 ج.م</span><span class="price">950 ج.م</span></div>
+              <a class="btn btn-outline" href="https://wa.me/201034089907?text=أريد%20طلب%20Hikvision%202MP%20Camera%20بسعر%20950" target="_blank" rel="noopener">اطلب</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="thumb">
+              <svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg">
+                <rect x="30" y="38" width="100" height="44" rx="16" fill="#172942"/>
+                <circle cx="80" cy="60" r="21" fill="#48a8ff"/>
+                <circle cx="80" cy="60" r="8" fill="#08111f"/>
+              </svg>
+            </div>
+            <span class="badge">Dahua</span>
+            <h3>Dahua IR 2MP Camera</h3>
+            <p>كاميرا مناسبة للمراقبة اليومية بجودة جيدة وسعر اقتصادي.</p>
+            <div class="features"><span>IR</span><span>2MP</span><span>Indoor/Outdoor</span></div>
+            <div class="price-row">
+              <div><span class="old">990 ج.م</span><span class="price">900 ج.م</span></div>
+              <a class="btn btn-outline" href="https://wa.me/201034089907?text=أريد%20طلب%20Dahua%20IR%202MP%20Camera%20بسعر%20900" target="_blank" rel="noopener">اطلب</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="thumb">
+              <svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg">
+                <rect x="28" y="38" width="104" height="44" rx="14" fill="#15253d"/>
+                <circle cx="80" cy="60" r="18" fill="#7ce0ff"/>
+                <circle cx="80" cy="60" r="7" fill="#08111f"/>
+              </svg>
+            </div>
+            <span class="badge">UNV</span>
+            <h3>UNV Full HD Camera</h3>
+            <p>كاميرا عملية بتصميم حديث ودقة ممتازة للمتابعة الواضحة.</p>
+            <div class="features"><span>Full HD</span><span>Clear View</span><span>Modern Design</span></div>
+            <div class="price-row">
+              <div><span class="old">1,100 ج.م</span><span class="price">1,000 ج.م</span></div>
+              <a class="btn btn-outline" href="https://wa.me/201034089907?text=أريد%20طلب%20UNV%20Full%20HD%20Camera%20بسعر%201000" target="_blank" rel="noopener">اطلب</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="thumb">
+              <svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg">
+                <rect x="22" y="44" width="116" height="30" rx="10" fill="#15263e" stroke="rgba(255,255,255,.16)"/>
+                <circle cx="48" cy="59" r="4" fill="#8fdfff"/>
+                <circle cx="60" cy="59" r="4" fill="#8fdfff"/>
+                <rect x="86" y="54" width="28" height="10" rx="4" fill="#48a8ff"/>
+              </svg>
+            </div>
+            <span class="badge">Recorder</span>
+            <h3>DVR 4 Channel</h3>
+            <p>جهاز تسجيل 4 قنوات مع متابعة عن بعد ودعم التخزين.</p>
+            <div class="features"><span>4 Channel</span><span>Remote View</span><span>DVR</span></div>
+            <div class="price-row">
+              <div><span class="old">2,450 ج.م</span><span class="price">2,200 ج.م</span></div>
+              <a class="btn btn-outline" href="https://wa.me/201034089907?text=أريد%20طلب%20DVR%204%20Channel%20بسعر%202200" target="_blank" rel="noopener">اطلب</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="thumb">
+              <svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg">
+                <rect x="34" y="28" width="92" height="64" rx="18" fill="#14243c"/>
+                <circle cx="80" cy="60" r="23" fill="#48a8ff"/>
+                <circle cx="80" cy="60" r="9" fill="#08111f"/>
+              </svg>
+            </div>
+            <span class="badge">Storage</span>
+            <h3>Hard Disk 1TB</h3>
+            <p>هارد تسجيل لأنظمة الكاميرات للاستخدام المستمر والثابت.</p>
+            <div class="features"><span>1TB</span><span>Recording</span><span>Stable</span></div>
+            <div class="price-row">
+              <div><span class="old">1,950 ج.م</span><span class="price">1,800 ج.م</span></div>
+              <a class="btn btn-outline" href="https://wa.me/201034089907?text=أريد%20طلب%20Hard%20Disk%201TB%20بسعر%201800" target="_blank" rel="noopener">اطلب</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="thumb">
+              <svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg">
+                <rect x="26" y="50" width="108" height="20" rx="10" fill="#182941"/>
+                <rect x="34" y="53" width="42" height="14" rx="7" fill="#48a8ff"/>
+                <rect x="84" y="53" width="40" height="14" rx="7" fill="#a7e6ff"/>
+              </svg>
+            </div>
+            <span class="badge">Networking</span>
+            <h3>Network Accessories</h3>
+            <p>كابلات، كونكتورات، مستلزمات شبكات وتشغيل أنظمة المراقبة.</p>
+            <div class="features"><span>Cables</span><span>RJ45</span><span>Power</span></div>
+            <div class="price-row">
+              <div><span class="price">حسب القطعة</span></div>
+              <a class="btn btn-outline" href="https://wa.me/201034089907?text=أريد%20تفاصيل%20مستلزمات%20الشبكات" target="_blank" rel="noopener">اسأل الآن</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="thumb">
+              <svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg">
+                <rect x="22" y="42" width="116" height="34" rx="10" fill="#14243b"/>
+                <circle cx="44" cy="59" r="5" fill="#8ee2ff"/>
+                <circle cx="58" cy="59" r="5" fill="#8ee2ff"/>
+                <circle cx="72" cy="59" r="5" fill="#8ee2ff"/>
+                <rect x="90" y="54" width="28" height="10" rx="4" fill="#48a8ff"/>
+              </svg>
+            </div>
+            <span class="badge">Recorder</span>
+            <h3>NVR 8 Channel</h3>
+            <p>جهاز مناسب للأنظمة الأكبر ومتابعة عدد كاميرات أكثر.</p>
+            <div class="features"><span>8 Channel</span><span>NVR</span><span>IP Cameras</span></div>
+            <div class="price-row">
+              <div><span class="old">3,300 ج.م</span><span class="price">3,050 ج.م</span></div>
+              <a class="btn btn-outline" href="https://wa.me/201034089907?text=أريد%20طلب%20NVR%208%20Channel%20بسعر%203050" target="_blank" rel="noopener">اطلب</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="thumb">
+              <svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg">
+                <rect x="32" y="34" width="96" height="52" rx="15" fill="#162841"/>
+                <circle cx="80" cy="60" r="20" fill="#76dbff"/>
+                <circle cx="80" cy="60" r="8" fill="#08111f"/>
+              </svg>
+            </div>
+            <span class="badge">Offer</span>
+            <h3>Indoor Dome Camera</h3>
+            <p>كاميرا داخلية مناسبة للمكاتب والبيوت بتركيب سهل وشكل أنيق.</p>
+            <div class="features"><span>Indoor</span><span>Dome</span><span>Clear Image</span></div>
+            <div class="price-row">
+              <div><span class="old">920 ج.م</span><span class="price">850 ج.م</span></div>
+              <a class="btn btn-outline" href="https://wa.me/201034089907?text=أريد%20طلب%20Indoor%20Dome%20Camera%20بسعر%20850" target="_blank" rel="noopener">اطلب</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="packages">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>الباقات الجاهزة | Ready Packages</h2>
+            <p>باقات مناسبة تساعد العميل يقرر بسرعة.</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="pack">
+            <h3>باقة منزل | Home Package</h3>
+            <div class="sub">مناسبة للشقق والمنازل الصغيرة</div>
+            <ul>
+              <li>2 كاميرا 2MP</li>
+              <li>DVR 4 Channel</li>
+              <li>هارد 1TB</li>
+              <li>مستلزمات تشغيل أساسية</li>
+            </ul>
+            <div class="pack-price">5,800 ج.م</div>
+            <a class="btn btn-whatsapp" href="https://wa.me/201034089907?text=أريد%20طلب%20باقة%20منزل%20بسعر%205800" target="_blank" rel="noopener">اطلب الباقة</a>
+          </div>
+
+          <div class="pack popular">
+            <h3>باقة محل | Shop Package</h3>
+            <div class="sub">الأفضل للمحلات والمخازن الصغيرة</div>
+            <ul>
+              <li>4 كاميرات 2MP</li>
+              <li>DVR 4 Channel</li>
+              <li>هارد 1TB</li>
+              <li>اكسسوارات وكابلات أساسية</li>
+            </ul>
+            <div class="pack-price">8,900 ج.م</div>
+            <a class="btn btn-whatsapp" href="https://wa.me/201034089907?text=أريد%20طلب%20باقة%20محل%20بسعر%208900" target="_blank" rel="noopener">اطلب الباقة</a>
+          </div>
+
+          <div class="pack">
+            <h3>باقة شركة | Office Package</h3>
+            <div class="sub">للشركات والمكاتب الأكبر</div>
+            <ul>
+              <li>8 كاميرات</li>
+              <li>NVR 8 Channel</li>
+              <li>هارد 2TB</li>
+              <li>حل مناسب للمتابعة المستمرة</li>
+            </ul>
+            <div class="pack-price">15,900 ج.م</div>
+            <a class="btn btn-whatsapp" href="https://wa.me/201034089907?text=أريد%20طلب%20باقة%20شركة%20بسعر%2015900" target="_blank" rel="noopener">اطلب الباقة</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="brands">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>الماركات | Brands</h2>
+            <p>نتعامل مع أشهر العلامات في السوق.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="info"><h3>Hikvision</h3><p class="muted">حلول مراقبة موثوقة ومتنوعة للمنازل والمحلات والشركات.</p></div>
+          <div class="info"><h3>Dahua</h3><p class="muted">أجهزة مراقبة اقتصادية وعملية مع أداء قوي في الاستخدام اليومي.</p></div>
+          <div class="info"><h3>UNV</h3><p class="muted">كاميرات بتصميم حديث وجودة تصوير ممتازة وخيارات مناسبة لعدة استخدامات.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="why">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>لماذا Procam Eg؟</h2>
+            <p>نقاط واضحة تبني الثقة عند العميل.</p>
+          </div>
+        </div>
+        <div class="grid-4">
+          <div class="info"><h3>أسعار واضحة</h3><p class="muted">العميل يرى السعر مباشرة بدل التخمين أو السؤال أولًا.</p></div>
+          <div class="info"><h3>طلب سريع</h3><p class="muted">زرار واتساب مباشر لكل منتج ولكل باقة.</p></div>
+          <div class="info"><h3>مناسب لكل مكان</h3><p class="muted">حلول للبيت، المحل، الشركة، والمخزن.</p></div>
+          <div class="info"><h3>دعم سريع</h3><p class="muted">رد سريع ومساعدة في اختيار الأنسب حسب الميزانية.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container contact">
+        <div class="contact-box">
+          <span class="pill">تواصل الآن</span>
+          <h2 style="margin:14px 0 8px">اطلب الآن أو اطلب عرض سعر</h2>
+          <p class="muted">تواصل معنا على واتساب مباشرة أو استخدم بيانات التواصل الظاهرة بالأسفل.</p>
+          <div class="hero-actions">
+            <a class="btn btn-whatsapp" href="https://wa.me/201034089907?text=السلام%20عليكم%20-%20أريد%20الشراء%20من%20Procam%20Eg" target="_blank" rel="noopener">واتساب مباشر</a>
+            <a class="btn btn-outline" href="mailto:procamsolutions@gmail.com">Email Us</a>
+          </div>
+          <div class="contact-list">
+            <div class="contact-item"><strong>واتساب:</strong> 01034089907</div>
+            <div class="contact-item"><strong>Email:</strong> procamsolutions@gmail.com</div>
+            <div class="contact-item"><strong>Website:</strong> procam-eg.github.io/procam-eg</div>
+          </div>
+        </div>
+
+        <div class="contact-box">
+          <h3 style="margin-top:0">Our Services</h3>
+          <div class="contact-list">
+            <div class="contact-item">كاميرات مراقبة داخلية وخارجية</div>
+            <div class="contact-item">DVR / NVR / Hard Disk</div>
+            <div class="contact-item">باقات للمحلات والمنازل والشركات</div>
+            <div class="contact-item">مستلزمات شبكات وتشغيل</div>
+            <div class="contact-item">شحن لجميع المحافظات</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 Procam Eg — جميع الحقوق محفوظة</div>
+      <div>Security Cameras • DVR/NVR • Networking</div>
+    </div>
+  </footer>
+
+  <a class="floating-wa" href="https://wa.me/201034089907?text=السلام%20عليكم%20-%20أرغب%20في%20الاستفسار%20عن%20منتجات%20Procam%20Eg" target="_blank" rel="noopener" aria-label="WhatsApp">✆</a>
+</body>
+</html>
